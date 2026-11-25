@@ -1,4 +1,4 @@
-import type { Getters } from '@exercise/keyRemapping'
+import type { ChangeHandlers, Getters } from '@exercise/keyRemapping'
 import type { Equal, Expect } from './assertions'
 
 declare const privateKey: unique symbol
@@ -35,6 +35,13 @@ export type KeyRemappingCases = [
   }>>,
   Expect<Equal<Getters<{ 0: string; [privateKey]: boolean }>, {}>>,
   Expect<Equal<Getters<{}>, {}>>,
+  Expect<Equal<ChangeHandlers<MixedKeys>, {
+    readonly onIdChanged: (value: number) => void
+    onEmailChanged?: (value: string | undefined) => void
+    onStatusChanged: (value: 'idle' | 'loading') => void
+    on1Changed: (value: 'one') => void
+  }>>,
+  Expect<Equal<ChangeHandlers<{}>, {}>>,
 ]
 
 declare const person: Getters<Person>
@@ -56,3 +63,9 @@ mixed.get0()
 // @ts-expect-error An optional source property produces an optional getter.
 mixed.getEmail()
 const email: string | undefined = mixed.getEmail?.()
+
+declare const handlers: ChangeHandlers<Person>
+handlers.onNameChanged('Ada')
+handlers.onAgeChanged(30)
+// @ts-expect-error The age handler needs the value type of the age property.
+handlers.onAgeChanged('thirty')

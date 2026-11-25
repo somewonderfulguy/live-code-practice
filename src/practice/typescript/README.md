@@ -201,7 +201,7 @@ Preserve existing readonly/optional modifiers unless the utility explicitly
 changes them. These transformations are shallow: a readonly property can still
 refer to a mutable object. Try numeric and symbol keys as well as strings.
 
-## 7. Remap Keys into Getters
+## 7. Remap Keys into Getters and Change Handlers
 
 Implement `Getters<T>` in `keyRemapping.ts`. Use a mapped type's `as` clause
 to rename each string property to `get` followed by its capitalized name.
@@ -231,6 +231,23 @@ Explain what `as` changes, why `Capitalize` needs string keys, and how a key
 that becomes `never` is omitted. Keep the function result connected to the
 original property's type. This is a type-only task: it creates no getters at
 runtime and does not freeze any values.
+
+Next, implement `ChangeHandlers<T>` in the same file. Use the mapped type's
+`as` clause to turn each string key into `on` followed by its capitalized
+name and `Changed`. Each handler takes the property's new value and returns
+`void`. Follow the same rules for optional, readonly, numeric and symbol keys
+as in `Getters<T>`.
+
+```ts
+type Changes = ChangeHandlers<{ name: string; age: number }>
+// {
+//   onNameChanged: (value: string) => void
+//   onAgeChanged: (value: number) => void
+// }
+```
+
+Trace `age` through your mapped type. Which name appears in the output, and
+which key lets you look up the handler's parameter type on the original object?
 
 ```bash
 node src/practice/typescript/check.mjs practice keyRemapping
@@ -270,7 +287,7 @@ dispatch events or validate incoming data.
 node src/practice/typescript/check.mjs practice eventConfig
 ```
 
-Both exercises follow the
+`Getters` and `EventConfig` follow the
 [TypeScript Handbook's key-remapping examples](https://www.typescriptlang.org/docs/handbook/2/mapped-types.html#key-remapping-via-as).
 Use the practice contracts above before opening their resolved files.
 

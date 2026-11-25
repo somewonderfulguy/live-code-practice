@@ -9,3 +9,11 @@
  * original optional/readonly modifiers. This type creates no runtime functions.
  */
 export type Getters<T> = unknown
+
+/**
+ * Rename each string key to on + Capitalize<Key> + Changed. Each handler
+ * takes the new value of that property and returns void. For example,
+ * age: number becomes onAgeChanged: (value: number) => void.
+ * Follow the same key and modifier rules as Getters.
+ */
+export type ChangeHandlers<T> = unknown
