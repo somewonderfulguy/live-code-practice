@@ -9,7 +9,7 @@ export const STATUS: Record<string, string> = {
   Idle: 'idle',
   Loading: 'loading',
   Success: 'success',
-  Error: 'error',
+  Error: 'error'
 }
 
 // TODO: derive this union from STATUS rather than spelling it out again.
@@ -21,11 +21,13 @@ export type Route = {
   requiresAuth: boolean
 }
 
-// TODO: validate every route against Route while preserving the exact home and
-// profile keys, path/method literals and readonly configuration values.
+// TODO: Make TypeScript check that each entry matches Route (for example,
+// method: 'DELETE' should fail). It should know the only keys are 'home' and
+// 'profile' and remember each field's exact value, such as 'GET' for
+// routes.home.method. Make the entries and their fields readonly.
 export const routes: Record<string, Route> = {
   home: { path: '/', method: 'GET', requiresAuth: false },
-  profile: { path: '/profile', method: 'GET', requiresAuth: true },
+  profile: { path: '/profile', method: 'GET', requiresAuth: true }
 }
 
 // TODO: derive onIdle | onLoading | onSuccess | onError from Status.
