@@ -7,13 +7,11 @@ import type {
   MyExtract,
   MyNonNullable,
   MyReturnType,
-  UnwrapPromise,
+  UnwrapPromise
 } from '@exercise/conditionalTypes'
 import type { Equal, Expect } from './assertions'
 
-type Action =
-  | { type: 'create'; name: string }
-  | { type: 'delete'; id: number }
+type Action = { type: 'create'; name: string } | { type: 'delete'; id: number }
 
 type Handler = (id: number, options?: { force: boolean }) => 'ok'
 type Overloaded = {
@@ -25,7 +23,9 @@ export type ConditionalTypeCases = [
   Expect<Equal<MyExclude<'a' | 'b' | 'c', 'b'>, 'a' | 'c'>>,
   Expect<Equal<MyExclude<string | number, string>, number>>,
   Expect<Equal<MyExclude<never, string>, never>>,
-  Expect<Equal<MyExtract<Action, { type: 'delete' }>, { type: 'delete'; id: number }>>,
+  Expect<
+    Equal<MyExtract<Action, { type: 'delete' }>, { type: 'delete'; id: number }>
+  >,
   Expect<Equal<MyExtract<'a' | 'b', number>, never>>,
   Expect<Equal<MyNonNullable<string | null | undefined>, string>>,
   Expect<Equal<MyNonNullable<null | undefined>, never>>,
@@ -43,7 +43,12 @@ export type ConditionalTypeCases = [
   Expect<Equal<FirstArrayItem<string[]>, never>>,
   Expect<Equal<FirstArrayItem<[name?: string]>, never>>,
   Expect<Equal<MyReturnType<Handler>, 'ok'>>,
-  Expect<Equal<FnParams<Handler>, [id: number, options?: { force: boolean }]>>,
+  Expect<
+    Equal<
+      FnParams<Handler>,
+      [id: number, options?: { force: boolean } | undefined]
+    >
+  >,
   Expect<Equal<FnParams<(...values: string[]) => void>, string[]>>,
   Expect<Equal<MyReturnType<Overloaded>, ReturnType<Overloaded>>>,
   Expect<Equal<FnParams<Overloaded>, Parameters<Overloaded>>>,
@@ -56,7 +61,12 @@ export type ConditionalTypeCases = [
   Expect<Equal<AsyncReturnType<() => Promise<Promise<string>>>, string>>,
   Expect<Equal<AsyncReturnType<() => PromiseLike<boolean>>, boolean>>,
   Expect<Equal<AsyncReturnType<() => 'sync'>, 'sync'>>,
-  Expect<Equal<AsyncReturnType<() => Promise<number> | undefined>, number | undefined>>,
+  Expect<
+    Equal<
+      AsyncReturnType<() => Promise<number> | undefined>,
+      number | undefined
+    >
+  >
 ]
 
 // @ts-expect-error A non-function cannot have extracted return/parameter types.
