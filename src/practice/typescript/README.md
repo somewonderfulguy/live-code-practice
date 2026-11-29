@@ -21,6 +21,7 @@ TODO error until implemented.
 | 6 | [mappedTypes.ts](mappedTypes.ts) | Keys, property modifiers, `Pick` and `Omit` |
 | 7 | [keyRemapping.ts](keyRemapping.ts) | Rename keys with `as`, template literals and `Capitalize` |
 | 8 | [eventConfig.ts](eventConfig.ts) | Map discriminated event unions to correctly typed handlers |
+| 8.1 | [actionUnion.ts](actionUnion.ts) | Derive a discriminated union from a map of action payloads |
 | 9 | [conditionalTypes.ts](conditionalTypes.ts) | Union distribution, `infer`, functions and promises |
 | 10 | [deepReadonly.ts](deepReadonly.ts) | Recursive types and tuple preservation |
 
@@ -290,6 +291,41 @@ node src/practice/typescript/check.mjs practice eventConfig
 `Getters` and `EventConfig` follow the
 [TypeScript Handbook's key-remapping examples](https://www.typescriptlang.org/docs/handbook/2/mapped-types.html#key-remapping-via-as).
 Use the practice contracts above before opening their resolved files.
+
+### 8.1. Turn an Action Map into a Discriminated Union
+
+In [actionUnion.ts](actionUnion.ts), `Actions` describes the fields for
+`login`, `logout`, and `update`. A caller dispatches one action at a time.
+Derive its argument type in two steps.
+
+1. Implement `TaggedByKey`. For each key in `Actions`, give its payload a
+   `type` field containing that exact key. For example, `TaggedByKey['logout']`
+   must have both `type: 'logout'` and `reason: string`.
+2. Implement `Action` by collecting the values of `TaggedByKey` into a union.
+   Recall how `ValueOf<T>` gets all the property value types of an object.
+
+```ts
+declare function dispatch(action: Action): void
+
+dispatch({ type: 'logout', reason: 'Session expired' }) // OK
+dispatch({ type: 'login', reason: 'Session expired' })  // Error: login needs username and password
+```
+
+Add `resetPassword: { email: string }` to `Actions` alone. Verify that
+`dispatch({ type: 'resetPassword', email: 'ada@example.com' })` now compiles
+and the mixed-up login above still fails. Trace which key supplies both the
+tag and the payload in the new union member. Writing the two steps as a single
+type gives the pattern from the video. [Immediately indexed mapped types](https://www.totaltypescript.com/immediately-indexed-mapped-type)
+
+```bash
+node src/practice/typescript/check.mjs practice actionUnion
+```
+
+**Optional hover experiment.** A type alias such as
+`type Prettify<T> = { [K in keyof T]: T[K] } & {}` can display the fields of
+an object intersection together. Compare the editor hovers for
+`TaggedByKey['logout']` and `Prettify<TaggedByKey['logout']>`.
+Both accept the same logout action. [The Prettify helper](https://www.totaltypescript.com/concepts/the-prettify-helper)
 
 ## 9. Conditional Types and Inference
 
