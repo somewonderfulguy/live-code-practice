@@ -1,67 +1,74 @@
-# Live Code Prep
+# Live Code Practice
 
-Long-lived practice repo for algorithms, TypeScript, React, utility functions,
-interview prompts, course work, and repeat attempts.
+Interview exercises with explicit contracts, editable starters, reference solutions
+and focused checks. Start at [the practice map](src/practice/README.md). The
+TypeScript track keeps its existing structure and checker; the other tracks
+follow the same practice loop.
 
-The Vite app is intentionally tiny. It is only a playground shell; the real value
-of this repo lives in `src/practice`.
+## Setup and commands
 
-## Structure
-
-```txt
-src/
-  app/                         Vite/React app shell
-  assets/                      App assets
-  practice/
-    algorithms/                Searching, arrays, strings, recursion, trees
-    async/                     Promises, retries, timeouts, concurrency
-    attempts/                  Older learning passes and repeat sessions
-    big-o/                     Complexity notes and drills
-    courses/                   Course-specific practice tracks
-    data-structures/           Caches, queues, stacks, linked structures
-    data-transformations/      Map/filter/reduce/object joining tasks
-    patterns/                  Observer, memoization, undo/redo, throttling
-    react/                     Hooks and React-specific live coding
-    typescript/                Type-level and TS language practice
-    utilities/                 Reusable helpers and standalone utility tasks
-```
-
-## File Naming
-
-Use this naming style for new exercises:
-
-```txt
-taskName.task.md       prompt, constraints, examples, Big O target
-taskName.ts            your active implementation
-taskName.attempt.ts    older attempt worth keeping
-taskName.resolved.ts   reference solution or final version
-```
-
-For tiny drills, it is fine to keep only `taskName.ts`. When a task becomes worth
-revisiting, add the `.task.md` and `.resolved.ts` files next to it.
-
-## Course Track
-
-The Primeagen course lives here:
-
-```txt
-src/practice/courses/the-primeagen-last-algorithms/
-```
-
-The first exercise is ready at:
-
-```txt
-src/practice/courses/the-primeagen-last-algorithms/01-linear-search/
-```
-
-## Commands
+Use your existing Node.js/pnpm environment. Verification used Node.js 22.23.1.
+Run from the repository root:
 
 ```bash
-pnpm dev
+pnpm install --frozen-lockfile
+
+# List every exercise name.
+node src/practice/check.mjs --help
+
+# Check only your current implementation.
+pnpm check:practice data-transformations/mergeUsersWithProfiles
+
+# Check one reference, one group, or the complete answer key.
+pnpm check:references async/mapLimit
+pnpm check:references react
+pnpm check:references
+
+# Application checks and optional React reference preview.
 pnpm build
 pnpm lint
+pnpm dev
 ```
 
-`src/practice` is excluded from the app build and lint pass because unfinished
-exercise stubs are expected there. When a practice file becomes production-grade,
-move it into `src/app` or add a focused test/typecheck setup for that folder.
+Practice starters intentionally throw TODO errors until implemented. A passing
+reference check validates the answer key; it does not record your progress.
+Practice mode requires one exact exercise name so unrelated unfinished files
+do not flood compiler output.
+
+The focused runner performs strict TypeScript compilation before runtime cases.
+React cases use React DOM, jsdom, controlled timers and deferred requests.
+Examples run in isolated processes with a ten-second timeout. Emitted files are
+temporary and cleaned up. TypeScript exercises delegate to the existing compiler
+assertions and runtime checker without changing that track's files.
+
+The older Vitest suites remain available with `pnpm test --run`; their original
+skip state is preserved. Archived attempts are excluded from discovery.
+The Vite app initially shows a practice map. Choose **Show solved React preview**
+when you want to inspect the reference UI.
+
+## Exercise layout
+
+```text
+src/practice/<topic>/
+  README.md              ordered contracts, examples, edge cases, complexity
+  taskName.ts            your implementation (or .tsx for a component)
+  taskName.resolved.ts   reference solution
+  checks.mjs             behavioral checks for this group
+  attempts/legacy/       preserved earlier files
+```
+
+Some groups contain subtopics such as `algorithms/arrays`. Related drills can
+share a worksheet: `patterns/mixedTasks` retains all thirteen original collection
+drills. Its README lists each contract separately.
+
+## Preserved work
+
+Earlier attempts, partial worksheets and old references are preserved byte-for-byte
+in each reorganized group's `attempts/legacy` folder, with original-path maps
+and SHA-256 manifests. The shared [repeat attempts](src/practice/attempts/README.md)
+remain in place. Historical files are comparison material; canonical reference
+files and their focused checks are the current answer key.
+
+The application build/lint remains focused on app code. Do not add the entire
+unfinished practice tree to its compiler configuration. Use a focused practice
+check for the exercise you are solving.

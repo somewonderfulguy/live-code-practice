@@ -1,21 +1,8 @@
-// Concurrency limit / mapLimit
-// run no more than `limit` promises at the same time
-// preserve original order in result
-// reject if one mapper call rejects
-// limit < 1 should throw
-
-async function mapLimit<T, R>(
-  items: T[],
+// See README.md for the full contract, edge cases and focused check command.
+export function mapLimit<T, R>(
+  items: readonly T[],
   limit: number,
-  mapper: (item: T, index: number) => Promise<R>
+  mapper: (item: T, index: number) => R | PromiseLike<R>,
 ): Promise<R[]> {
-  // implement
+  throw new Error('TODO: implement mapLimit')
 }
-
-// example
-const result = await mapLimit([1, 2, 3, 4, 5], 2, async (n) => {
-  await delay(100)
-  return n * 2
-})
-// expected
-// [2, 4, 6, 8, 10]

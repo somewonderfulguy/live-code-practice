@@ -1,23 +1,56 @@
 # Practice Map
 
-This folder is organized by the kind of thinking each task trains.
+Choose one task, read its folder's contract, implement the starter, run the
+practice check, then compare the reference. Explain your decisions and repeat
+the exercise in a later session to check recall.
 
-- `algorithms`: classic algorithm practice grouped by topic.
-- `async`: Promise utilities, queues, retries, timeouts, and concurrency limits.
-- `attempts`: older tries and repeat passes that are useful to compare later.
-- `big-o`: notes and complexity drills.
-- `courses`: material tied to a specific book, course, or guided curriculum.
-- `data-structures`: caches and future structures like stacks, queues, trees, heaps, and graphs.
-- `data-transformations`: everyday object/array reshaping tasks.
-- `patterns`: reusable implementation patterns.
-- `react`: hooks and React live-coding tasks.
-- `typescript`: TS language and type-system exercises.
-- `utilities`: standalone helpers that may eventually graduate into real reusable code.
+| Track | What to practise | Start here |
+| --- | --- | --- |
+| TypeScript | Generics, narrowing, utility/mapped types, inference | [TypeScript](typescript/README.md) |
+| Data transformations | Joins, grouping, sorting, deduplication, pagination | [Data transformations](data-transformations/README.md) |
+| Algorithms | Arrays, strings, searching, sorting, recursion, trees | [Algorithms](algorithms/README.md) |
+| Async | Promise utilities, timeouts, retries, concurrency | [Async](async/README.md) |
+| Patterns | Observer, memoization, undo/redo, throttle, thirteen collection drills | [Patterns](patterns/README.md) |
+| Utilities | Debounce, clone and equality with bounded contracts | [Utilities](utilities/README.md) |
+| React | Hooks, debounced inputs, requests, searchable posts | [React](react/README.md) |
+| Data structures | Queue, linked lists, LRU and TTL caches | [Data structures](data-structures/README.md) |
+| Big O | Complexity analysis with a separate answer key | [Complexity drills](big-o/README.md) |
+| Earlier attempts | Learning passes and repeat sessions | [Historical map](attempts/README.md) |
+| Course material | Shared exercises used by a curriculum | [Courses](courses/README.md) |
 
-Prefer keeping prompt, active implementation, and solution side by side:
+## Suggested first pass
 
-```txt
-example.task.md
-example.ts
-example.resolved.ts
+1. Use TypeScript exercises for a short refresh as needed.
+2. Start everyday coding with mergeUsersWithProfiles, countOrdersByStatus and
+   uniqueByEmail; cover empty input, missing data, duplicates and ordering.
+3. Add array/string practice and explain its complexity.
+4. Alternate async and pattern tasks with the React hook/search exercises.
+5. Continue searching, sorting, trees and data structures according to gaps
+   revealed by practice.
+
+This is a practice order, not a completion record. A stored attempt or resolved
+file does not establish independent mastery.
+
+## Focused commands
+
+Run from the repository root:
+
+```bash
+node src/practice/check.mjs --help
+node src/practice/check.mjs practice data-transformations/mergeUsersWithProfiles
+node src/practice/check.mjs reference data-transformations/mergeUsersWithProfiles
+node src/practice/check.mjs reference algorithms
+node src/practice/check.mjs reference
 ```
+
+The active implementation is `taskName.ts`; the answer key is
+`taskName.resolved.ts`. React components use `.tsx`. Exact names are listed
+by `--help`. Each README specifies inputs, outputs, examples, edge cases,
+constraints and the intended time/space reasoning.
+
+## Earlier versions
+
+Reorganized folders preserve originals in `attempts/legacy` with hash manifests.
+The shared `attempts/` tree is retained for repeat-pass history. Historical code
+may be incomplete or incorrect and is outside focused checks. The original
+TypeScript archive and current TypeScript exercises are unchanged.

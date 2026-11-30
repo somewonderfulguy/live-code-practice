@@ -1,39 +1,10 @@
-// Tree traversal: collect IDs
+// See README.md for the full contract, edge cases and focused check command.
+export type TreeNode = { id: string; children?: readonly TreeNode[] }
 
-type TreeNode = {
-  id: string
-  children?: TreeNode[]
+export function collectIdsDFS(forest: readonly TreeNode[]): string[] {
+  throw new Error('TODO: implement collectIds')
 }
 
-const tree: TreeNode[] = [
-  {
-    id: 'a',
-    children: [
-      { id: 'a1' },
-      {
-        id: 'a2',
-        children: [{ id: 'a2-1' }]
-      }
-    ]
-  },
-  {
-    id: 'b',
-    children: [{ id: 'b1' }]
-  }
-]
-
-function collectIdsDFS(tree: TreeNode[]): string[] {
-  // implement recursive DFS
+export function collectIdsBFS(forest: readonly TreeNode[]): string[] {
+  throw new Error('TODO: implement companion exercise')
 }
-
-function collectIdsBFS(tree: TreeNode[]): string[] {
-  // implement iterative BFS with queue
-}
-
-/*
-Expected DFS:
-['a', 'a1', 'a2', 'a2-1', 'b', 'b1']
-Expected BFS:
-['a', 'b', 'a1', 'a2', 'b1', 'a2-1']
-Target Big O: O(n).
-*/

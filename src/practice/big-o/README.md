@@ -1,15 +1,15 @@
-# Big O
+# Big O Practice
 
-Use this folder for complexity notes, small measurement experiments, and
-revisiting why an implementation is `O(n)`, `O(log n)`, `O(n log n)`, or worse.
+Explain complexity from the work an implementation performs. Start with
+[complexity.task.md](complexity.task.md), write down your answers, then compare
+[complexity.resolved.md](complexity.resolved.md).
 
-Good note shape:
+Identify the input size, time, additional working space, returned-output space
+and dominant operation. State assumptions about hash lookups, comparisons and
+input shape. Measurements can illustrate growth; they are not a proof of
+asymptotic complexity.
 
-```txt
-problem name
-input size
-time complexity
-space complexity
-why
-tradeoffs
-```
+Apply the same reasoning to runnable exercises in
+[algorithms](../algorithms/README.md),
+[data transformations](../data-transformations/README.md) and
+[data structures](../data-structures/README.md).

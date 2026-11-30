@@ -1,0 +1,132 @@
+[
+  {
+    "file": "buildUserDetails.attempt.ts",
+    "bytes": 1469,
+    "sha256": "114e0d4e2a027e96ac3b160a485cb9ce7563ad51007590af99f2d4bfdfd8c25f"
+  },
+  {
+    "file": "buildUserDetails.ts",
+    "bytes": 1469,
+    "sha256": "114e0d4e2a027e96ac3b160a485cb9ce7563ad51007590af99f2d4bfdfd8c25f"
+  },
+  {
+    "file": "buildUserPaymentsSummary.attempt.ts",
+    "bytes": 1423,
+    "sha256": "cd78ef9055c36c97464bfae4344d841766dc2c35694693d4a1e75b30e6f00546"
+  },
+  {
+    "file": "buildUserPaymentsSummary.ts",
+    "bytes": 1423,
+    "sha256": "cd78ef9055c36c97464bfae4344d841766dc2c35694693d4a1e75b30e6f00546"
+  },
+  {
+    "file": "collectIds.attempt.ts",
+    "bytes": 651,
+    "sha256": "ca54186bfd10771648ff57cd0f98d699113fc52f5ffce54ab0492f33e9c42d93"
+  },
+  {
+    "file": "collectIds.ts",
+    "bytes": 651,
+    "sha256": "ca54186bfd10771648ff57cd0f98d699113fc52f5ffce54ab0492f33e9c42d93"
+  },
+  {
+    "file": "countOrdersByStatus.attempt.ts",
+    "bytes": 1180,
+    "sha256": "d288d0baa3720c428c607110b30abb8a3b1547809a46b89827a0d82aadcc5bc6"
+  },
+  {
+    "file": "countOrdersByStatus.ts",
+    "bytes": 1180,
+    "sha256": "d288d0baa3720c428c607110b30abb8a3b1547809a46b89827a0d82aadcc5bc6"
+  },
+  {
+    "file": "dedupeBy.resolved.ts",
+    "bytes": 1130,
+    "sha256": "a70566a06cac408ee96b8866b8ee8cdb0c8e752c63731eb6f2ebcdda3578a8e7"
+  },
+  {
+    "file": "dedupeBy.ts",
+    "bytes": 854,
+    "sha256": "a47e1c5f7965b3916b1b762fbef1392ddc0ee8b1559159a181099c0a95d17cf6"
+  },
+  {
+    "file": "filterProducts.attempt.ts",
+    "bytes": 1381,
+    "sha256": "39bce1bbb94684b00f0868fdc15e8a1770cf4d4ea675f15e9f79439910409c96"
+  },
+  {
+    "file": "filterProducts.ts",
+    "bytes": 1381,
+    "sha256": "39bce1bbb94684b00f0868fdc15e8a1770cf4d4ea675f15e9f79439910409c96"
+  },
+  {
+    "file": "findUsersWithoutOrders.attempt.ts",
+    "bytes": 1085,
+    "sha256": "906ecb5f6bb129a20866bcdd07ad277d6987b3a0bac4ff542ed814e6bf0dc34c"
+  },
+  {
+    "file": "findUsersWithoutOrders.ts",
+    "bytes": 1085,
+    "sha256": "906ecb5f6bb129a20866bcdd07ad277d6987b3a0bac4ff542ed814e6bf0dc34c"
+  },
+  {
+    "file": "findUsersWithPosts.attempt.ts",
+    "bytes": 679,
+    "sha256": "7affce65f59aa223fa358d4479c459bd62a3f46b4f5eb33c2c2603f9a3dd2fc8"
+  },
+  {
+    "file": "findUsersWithPosts.ts",
+    "bytes": 679,
+    "sha256": "7affce65f59aa223fa358d4479c459bd62a3f46b4f5eb33c2c2603f9a3dd2fc8"
+  },
+  {
+    "file": "mergeUsersWithProfiles.resolved.ts",
+    "bytes": 2407,
+    "sha256": "fef1f2c3e7d8472e9c8b73a1b3b64151e5a3a6be358b4be6e85478834ab420bc"
+  },
+  {
+    "file": "mergeUsersWithProfiles.ts",
+    "bytes": 2053,
+    "sha256": "a7884ad5cbb00e5b52a44e00b82ac0ad0d3ca2c858374a8665658853090773fb"
+  },
+  {
+    "file": "normalize.attempt.ts",
+    "bytes": 778,
+    "sha256": "e8bb59e13dea9e5445be94aac03ea0fa878b97704424aa68b0e1b0d9a21f0d40"
+  },
+  {
+    "file": "normalize.ts",
+    "bytes": 778,
+    "sha256": "e8bb59e13dea9e5445be94aac03ea0fa878b97704424aa68b0e1b0d9a21f0d40"
+  },
+  {
+    "file": "paginate.attempt.ts",
+    "bytes": 705,
+    "sha256": "b40a1adf8629b7ad4d4f22b5b8df30983c4848b37327c7a8e12ef745b938150a"
+  },
+  {
+    "file": "paginate.ts",
+    "bytes": 705,
+    "sha256": "b40a1adf8629b7ad4d4f22b5b8df30983c4848b37327c7a8e12ef745b938150a"
+  },
+  {
+    "file": "sortUsers.resolved.ts",
+    "bytes": 1874,
+    "sha256": "5eff2fb9c489ad70102bd41d2c840c24b4bbb2a0d405a667c3fca13a18e556ab"
+  },
+  {
+    "file": "sortUsers.ts",
+    "bytes": 1524,
+    "sha256": "e04dc48588e6221cc263c4d18b8ad54c2878f4ecbfdc530968e356be3a0d41ea"
+  },
+  {
+    "file": "uniqueByEmail.attempt.ts",
+    "bytes": 1296,
+    "sha256": "d5dc9d0751bbf6653924d2b76f0c3359561dc1fc5aeb6904843c0cec0791cd96"
+  },
+  {
+    "file": "uniqueByEmail.ts",
+    "bytes": 1296,
+    "sha256": "d5dc9d0751bbf6653924d2b76f0c3359561dc1fc5aeb6904843c0cec0791cd96"
+  }
+]

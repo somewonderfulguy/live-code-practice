@@ -1,19 +1,7 @@
-// Memoize
-// cache result by arguments
-// same args => return cached result
-// different args => call original fn again
-
-function memoize<Args extends unknown[], Result>(
-  fn: (...args: Args) => Result
+// Task: memoize a pure synchronous function. See README.md.
+export function memoize<Args extends unknown[], Result>(
+  _fn: (...args: Args) => Result,
+  _resolver?: (...args: Args) => unknown,
 ): (...args: Args) => Result {
-  // implement
+  throw new Error('TODO: implement memoize')
 }
-
-// simple version is okay
-// const key = JSON.stringify(args)
-
-// Bonus version:
-// function memoize<Args extends unknown[], Result>(
-//   fn: (...args: Args) => Result,
-//   resolver?: (...args: Args) => string
-// ): (...args: Args) => Result

@@ -1,0 +1,202 @@
+[
+  {
+    "path": "sorting/bubbleSort.resolved.ts",
+    "sha256": "162A426ACD1D6B69D3CD2D18E3121E7FD991714C11D729167816E408C6BCCC86",
+    "bytes": 413
+  },
+  {
+    "path": "sorting/bubbleSort.test.ts",
+    "sha256": "CDC8DB86BEF1B76804DEFC750864FE6BCAC38F6C70635609FC644336C7C0F2D3",
+    "bytes": 814
+  },
+  {
+    "path": "sorting/bubbleSort.ts",
+    "sha256": "F7010AD2EE1919EBECF5789B55B0C4DC4C1329FBD973FE10AE1ED68B24744461",
+    "bytes": 59
+  },
+  {
+    "path": "sorting/README.md",
+    "sha256": "D4FE947D9A03D388C09262709D932367BFD8CE1A9EDD2F27716A38BD27F1EEF6",
+    "bytes": 2784
+  },
+  {
+    "path": "recursion/factorial.attempt.ts",
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "bytes": 0
+  },
+  {
+    "path": "recursion/factorial.ts",
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "bytes": 0
+  },
+  {
+    "path": "recursion/fibonacci.attempt.ts",
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "bytes": 0
+  },
+  {
+    "path": "recursion/fibonacci.ts",
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "bytes": 0
+  },
+  {
+    "path": "arrays/maxSubarraySumOfSizeK.attempt.ts",
+    "sha256": "AE9E3BAEB9E3657961296EE9973EE16F4EA1BF97DC1641367920A2F4B803AB39",
+    "bytes": 638
+  },
+  {
+    "path": "arrays/maxSubarraySumOfSizeK.ts",
+    "sha256": "AE9E3BAEB9E3657961296EE9973EE16F4EA1BF97DC1641367920A2F4B803AB39",
+    "bytes": 638
+  },
+  {
+    "path": "arrays/mergeIntervals.attempt.ts",
+    "sha256": "8935414B96B5D9A01C5DE3D9DF0936FCBA4134B95649D0724FE892B440968198",
+    "bytes": 968
+  },
+  {
+    "path": "arrays/mergeIntervals.ts",
+    "sha256": "8935414B96B5D9A01C5DE3D9DF0936FCBA4134B95649D0724FE892B440968198",
+    "bytes": 968
+  },
+  {
+    "path": "arrays/mergeSortedArrays.attempt.ts",
+    "sha256": "97C4D54A1A5FA519D1068DE2C776B59A92E94D66FFDD681B170F26AECE7ED2DA",
+    "bytes": 504
+  },
+  {
+    "path": "arrays/mergeSortedArrays.ts",
+    "sha256": "97C4D54A1A5FA519D1068DE2C776B59A92E94D66FFDD681B170F26AECE7ED2DA",
+    "bytes": 504
+  },
+  {
+    "path": "arrays/removeDuplicatesFromSortedArray.attempt.ts",
+    "sha256": "CEC897BAB8DE5A30E5658C0C1DB265E9BFA0227004A5C183954C07B294B42BD6",
+    "bytes": 794
+  },
+  {
+    "path": "arrays/removeDuplicatesFromSortedArray.ts",
+    "sha256": "CEC897BAB8DE5A30E5658C0C1DB265E9BFA0227004A5C183954C07B294B42BD6",
+    "bytes": 794
+  },
+  {
+    "path": "arrays/runningTotals.attempt.ts",
+    "sha256": "E611088CF50CAA49CF345B8403F7D02D025296081113CBD92381A67BB1D95178",
+    "bytes": 850
+  },
+  {
+    "path": "arrays/runningTotals.ts",
+    "sha256": "E611088CF50CAA49CF345B8403F7D02D025296081113CBD92381A67BB1D95178",
+    "bytes": 850
+  },
+  {
+    "path": "searching/binarySearch.resolved.ts",
+    "sha256": "7519875999FD491DBBB55A8C332A62413F81618DA3CCBD468F36D7B64C8290F4",
+    "bytes": 895
+  },
+  {
+    "path": "searching/binarySearch.test.ts",
+    "sha256": "4C08A2BE8A19A4B06AE7201C70139EFF11FD5E1E91BB011EF02BF116B251B792",
+    "bytes": 1583
+  },
+  {
+    "path": "searching/binarySearch.ts",
+    "sha256": "959E5E62CA0594902E1ED9448DBD1378FB88EA43F9E69ABCCD3C58D681380ACA",
+    "bytes": 230
+  },
+  {
+    "path": "searching/linearSearch.resolved.ts",
+    "sha256": "E5988AD3AFE6CEB7DEBD95E2C35E74B81D70BE47999AC5E42EA1774B47BA12A8",
+    "bytes": 198
+  },
+  {
+    "path": "searching/linearSearch.test.ts",
+    "sha256": "C9D9DFA9EE653E0B6D13D2CF164A49FA9AB88A88F14D71AE78272951804BBFBA",
+    "bytes": 618
+  },
+  {
+    "path": "searching/linearSearch.ts",
+    "sha256": "BA666CC485F231665C902CB0C1742C318C4216B2F189A83B522EB8BD665C12DC",
+    "bytes": 70
+  },
+  {
+    "path": "searching/README.md",
+    "sha256": "D65574435F17CA2178CD80A198639F9ED697F923D728B8C5C5827F9F501BD581",
+    "bytes": 4387
+  },
+  {
+    "path": "searching/twoCrystalBalls.resolved.ts",
+    "sha256": "0B2E17FB66B855171543272709963A91A67BB52C3D6E517EE809299D7A00008C",
+    "bytes": 379
+  },
+  {
+    "path": "searching/twoCrystalBalls.test.ts",
+    "sha256": "7C9BF3803541BE0B06F783D0FD5224CAE552AD8AD2C74F9E4F4F18E0F7DD177D",
+    "bytes": 1737
+  },
+  {
+    "path": "searching/twoCrystalBalls.ts",
+    "sha256": "F7956FA5371AF6861D254803A3AE274455756AC5A699BAD50DB04C8E913AC387",
+    "bytes": 62
+  },
+  {
+    "path": "trees/buildCommentTree.resolved.ts",
+    "sha256": "16C7B8D57ABED986675EB8F9CF725709C2A8034CDEF23D4D8F0FE5DFFD3DC954",
+    "bytes": 731
+  },
+  {
+    "path": "trees/buildCommentTree.ts",
+    "sha256": "0289A04A33FD990E1ED71F83A67578B262BDDD9B9A44E7CB9DB6AF4E2A3235A9",
+    "bytes": 681
+  },
+  {
+    "path": "trees/findNodeById.attempt.ts",
+    "sha256": "26C6C8D48B186DCD28D9BE5B647715D280854DC05EA503B0D6642358C707435A",
+    "bytes": 470
+  },
+  {
+    "path": "trees/findNodeById.ts",
+    "sha256": "26C6C8D48B186DCD28D9BE5B647715D280854DC05EA503B0D6642358C707435A",
+    "bytes": 470
+  },
+  {
+    "path": "trees/flattenCategories.resolved.ts",
+    "sha256": "90FAE5163A2055A201039AD9C9BC686DF4158EE906F537CA2064245AEBFE83BD",
+    "bytes": 714
+  },
+  {
+    "path": "trees/flattenCategories.ts",
+    "sha256": "93F44764C36CDA7AE696F95E134EE0AD1B2F6456B5A2F2DD5DB0CE8A5003712D",
+    "bytes": 1114
+  },
+  {
+    "path": "strings/isPalindrome.js",
+    "sha256": "1F8BC074B0F281F9328C3832B7DF7FFFB1FEBBB5E50CB62B218C872E3B14DEB9",
+    "bytes": 351
+  },
+  {
+    "path": "strings/isPalindrome.resolved.ts",
+    "sha256": "DEF3802A5DB3082FEC9050430B88820D6AB5915852BD3226BEF69BA676B10DD3",
+    "bytes": 646
+  },
+  {
+    "path": "strings/longestSubstringWithoutRepeatingChars.attempt.ts",
+    "sha256": "1DB03EACB882FE3852CCAED412A6BAA6B890CD5FB4C83ED00DB67001497323BA",
+    "bytes": 617
+  },
+  {
+    "path": "strings/longestSubstringWithoutRepeatingChars.ts",
+    "sha256": "1DB03EACB882FE3852CCAED412A6BAA6B890CD5FB4C83ED00DB67001497323BA",
+    "bytes": 617
+  },
+  {
+    "path": "strings/validParentheses.attempt.ts",
+    "sha256": "12F8A7FC9CFBDE4B17EF7363BC01B4F5CB2BC1AF6134DAF44FD0F3E7C220F135",
+    "bytes": 1134
+  },
+  {
+    "path": "strings/validParentheses.ts",
+    "sha256": "CC680F670B9EB9B4BE1FDDAF3BEF4C82E3A9586319592FC20F9509B33B2CCB30",
+    "bytes": 704
+  }
+]

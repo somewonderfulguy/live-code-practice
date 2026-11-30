@@ -1,27 +1,7 @@
-// parentId === null => root node
-// every node should have children: []
-// original array must not be mutated
-// order should be preserved
-// Target Big O: O(n).
-
-type FlatComment = {
-  id: number
-  parentId: number | null
-  text: string
-}
-
-const comments: FlatComment[] = [
-  { id: 1, parentId: null, text: 'Root 1' },
-  { id: 2, parentId: 1, text: 'Child 1.1' },
-  { id: 3, parentId: 1, text: 'Child 1.2' },
-  { id: 4, parentId: 2, text: 'Child 1.1.1' },
-  { id: 5, parentId: null, text: 'Root 2' }
-]
-
-type CommentNode = FlatComment & {
-  children: CommentNode[]
-}
-
-function buildCommentTree(comments: FlatComment[]): CommentNode[] {
-  // implement
+// Build fresh nodes with children arrays; preserve root/sibling input order. Reject duplicate ids, missing parents and cycles.
+// See this topic README for examples, edge cases and complexity.
+export type FlatComment = { id: number; parentId: number | null; text: string }
+export type CommentNode = FlatComment & { children: CommentNode[] }
+export function buildCommentTree(comments: readonly FlatComment[]): CommentNode[] {
+  throw new Error('TODO: implement buildCommentTree')
 }

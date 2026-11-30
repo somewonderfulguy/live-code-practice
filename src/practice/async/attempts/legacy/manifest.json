@@ -1,0 +1,52 @@
+[
+  {
+    "file": "limitConcurrency.attempt.ts",
+    "bytes": 2420,
+    "sha256": "b7bce40a530a5398894ff44e5793d58a6826c75bdc9ecb128d60fcb3c2bf7c74"
+  },
+  {
+    "file": "limitConcurrency.ts",
+    "bytes": 2328,
+    "sha256": "0c96cca5ee044c37f12e72296a652b1d9d19feb12cb91ddab003f5b97eb01323"
+  },
+  {
+    "file": "mapLimit.attempt.ts",
+    "bytes": 500,
+    "sha256": "29c39dbbbdf847fc69d60b5faa2e8ebbacbecfa608f8fc62349757ca7327fe6c"
+  },
+  {
+    "file": "mapLimit.ts",
+    "bytes": 500,
+    "sha256": "29c39dbbbdf847fc69d60b5faa2e8ebbacbecfa608f8fc62349757ca7327fe6c"
+  },
+  {
+    "file": "promiseAllSettled.resolved.ts",
+    "bytes": 1480,
+    "sha256": "68a1e1a8aa4c21cc871660ef467f6736cc66b1c421a18f987ad5b82faaac8da4"
+  },
+  {
+    "file": "promiseAllSettled.ts",
+    "bytes": 1309,
+    "sha256": "81cc85ee8ca3acf43e956d2455ca6e4dff171b90255c7791692ed411b33d6ff2"
+  },
+  {
+    "file": "retry.resolved.ts",
+    "bytes": 680,
+    "sha256": "2a4c0a8af5b7418fea958d0306ef1e343a258943bb398554b5155939af917808"
+  },
+  {
+    "file": "retry.ts",
+    "bytes": 628,
+    "sha256": "31e2639cd05984220641c0734ec4bf30c6b681a9381a5df769e6fe703a2cf3ff"
+  },
+  {
+    "file": "withTimeout.resolved.ts",
+    "bytes": 436,
+    "sha256": "01535c59efe61140ca26ef1cf4b60287ca529743de32c6e5bd07289ce278c810"
+  },
+  {
+    "file": "withTimeout.ts",
+    "bytes": 330,
+    "sha256": "b9516c705d553b1f54b2167fe619a2397fd4cb79e8dd7da4c8094aaa312e983f"
+  }
+]

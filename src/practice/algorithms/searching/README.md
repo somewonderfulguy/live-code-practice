@@ -1,3 +1,38 @@
+# Searching Practice Contracts
+
+| Order | Starter | Named APIs | Time | Space |
+| --- | --- | --- | --- | --- |
+| 1 | [linearSearch.ts](linearSearch.ts) | linearSearch | O(n) | O(1) |
+| 2 | [binarySearch.ts](binarySearch.ts) | binarySearch, binarySearchSimple | O(log n) | O(1) |
+| 3 | [twoCrystalBalls.ts](twoCrystalBalls.ts) | twoCrystalBalls | O(sqrt(n)) | O(1) |
+
+    node src/practice/check.mjs practice algorithms/searching/binarySearch
+    node src/practice/check.mjs reference algorithms/searching/binarySearch
+
+- linearSearch accepts readonly input in any order and returns a boolean using
+  strict equality (===). Objects compare by identity and NaN does not match itself.
+  Empty input returns false. Example: linearSearch([1, 3], 3) is true.
+- binarySearch accepts readonly data sorted under the supplied comparator.
+  compare(a,b) is negative when a precedes b, zero for a match, positive when
+  a follows b. Return any matching index, or -1. Duplicates need not return
+  the first match. The comparator must give a consistent order.
+- binarySearchSimple accepts ascending finite numbers and uses the same index
+  contract. Example: binarySearchSimple([1,3,5],3) is 1; searching 2 is -1.
+  Empty input returns -1. Sortedness is a precondition; do not sort or validate
+  it with a full scan inside the search.
+- twoCrystalBalls accepts a readonly monotonic false-then-true array. Return the
+  first true index, or -1 if none. All-true returns 0; [] returns -1.
+  For [false,false,true,true], return 2. Use square-root jumps then a bounded
+  scan. Include lengths 0/1, transitions at a jump boundary and the final slot.
+  The two-ball model limits destructive probes; ordinary non-destructive boolean
+  arrays could instead be binary searched.
+
+Explain the remaining search interval, the midpoint calculation and how a
+comparison discards a half. The behavior checks also bound indexed reads in the
+crystal-ball exercise; source code and general asymptotic proofs are not tested.
+
+---
+
 # Searching Algorithms
 
 Searching algorithms find a value or a transition point in a collection. The
@@ -89,5 +124,4 @@ The intuition to hold onto: with two balls, the second ball must always fall
 back to a linear scan, so its cost is the size of the block ball one leaves
 behind. Balancing the number of jumps against the size of that block is what
 `sqrt(n)` does — it is the step size where "how far we can leap" and "how
-much we might have to walk back" cost the same. The same reasoning generalizes:
-with `m` balls, the balanced step size is `n^(1/m)`.
+much we might have to walk back" cost the same.

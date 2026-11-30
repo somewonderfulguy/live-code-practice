@@ -1,42 +1,10 @@
-// 3. uniqueByEmail
-// Дані
+// See README.md for the full contract, edge cases and focused check command.
+export type User = { id: number; name: string; email: string }
 
-type User = {
-  id: number
-  name: string
-  email: string
+export function uniqueByEmail(users: readonly User[]): User[] {
+  throw new Error('TODO: implement uniqueByEmail')
 }
 
-const users: User[] = [
-  { id: 1, name: 'Alice', email: 'alice@example.com' },
-  { id: 2, name: 'Alice 2', email: 'alice@example.com' },
-  { id: 3, name: 'Bob', email: 'bob@example.com' },
-  { id: 4, name: 'Charlie', email: 'charlie@example.com' },
-  { id: 5, name: 'Bobby', email: 'bob@example.com' }
-]
-// Задача
-
-// Напиши функцію:
-
-// function uniqueByEmail(users: User[]): User[] {}
-
-// Вимоги
-// Повернути масив без дублікатів по email
-// Залишати треба перший об’єкт з кожним email
-// Порядок елементів має зберігатися
-// Оригінальний масив не мутувати
-// Очікуваний результат
-// [
-//   { id: 1, name: 'Alice', email: 'alice@example.com' },
-//   { id: 3, name: 'Bob', email: 'bob@example.com' },
-//   { id: 4, name: 'Charlie', email: 'charlie@example.com' },
-// ]
-// Додатково, якщо захочеш ускладнити
-
-// Зроби універсальну версію:
-
-// const uniqueBy = (array, key) => {}
-
-// Приклад виклику:
-
-// uniqueBy(users, 'email')
+export function uniqueBy<T extends object, K extends keyof T>(items: readonly T[], key: K): T[] {
+  throw new Error('TODO: implement generic property-key deduplication')
+}

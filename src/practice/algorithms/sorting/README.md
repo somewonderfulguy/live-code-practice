@@ -1,3 +1,27 @@
+# Sorting Practice Contract
+
+| Order | Starter | API | Average/worst time | Best time | Space |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [bubbleSort.ts](bubbleSort.ts) | bubbleSort | O(n squared) | O(n) | O(1) |
+
+    node src/practice/check.mjs practice algorithms/sorting/bubbleSort
+    node src/practice/check.mjs reference algorithms/sorting/bubbleSort
+
+Sort finite numbers ascending IN PLACE and return the same array object.
+Do not call the built-in sort. Empty/singleton inputs return themselves;
+negative numbers, duplicates and already-sorted input are valid. Preserve equal
+elements by swapping only when the left neighbor is strictly larger.
+
+~~~ts
+const values = [3, -1, 3, 0]
+bubbleSort(values) === values // true; values is now [-1, 0, 3, 3]
+~~~
+
+Use shrinking passes and stop when a pass performs no swap. Explain why each
+pass fixes one more final element and why early exit changes the best case.
+
+---
+
 # Sorting Algorithms
 
 Sorting algorithms put values into an order. The main question is how much work

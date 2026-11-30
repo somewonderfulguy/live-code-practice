@@ -1,27 +1,12 @@
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type AnyFunction = (...args: any[]) => any
+import type { ReactElement } from 'react'
 
-// const debounce
-// const useDebounce
+export type DebounceProps = { onSearch: (query: string) => void; delayMs?: number; initialValue?: string }
 
-// export const ComponentDebounce = () => {
-//   return (
-//     <>
-//       <div>{value}</div>
-//       <div>
-//         <input />
-//       </div>
-//     </>
-//   )
-// }
-
-// export const ComponentUseDebounce = () => {
-//   return (
-//     <>
-//       <div>{debouncedValue}</div>
-//       <div>
-//         <input />
-//       </div>
-//     </>
-//   )
-// }
+// Both variants keep a controlled Search input immediate and publish only the
+// latest value after the delay. Do not call onSearch just for the initial mount.
+export function ComponentDebounce(_props: DebounceProps): ReactElement {
+  throw new Error('TODO: implement the callback-debounce component')
+}
+export function ComponentUseDebounce(_props: DebounceProps): ReactElement {
+  throw new Error('TODO: implement the value-debounce component')
+}

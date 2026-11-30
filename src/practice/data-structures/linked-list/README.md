@@ -1,3 +1,70 @@
+# Linked List Practice Contracts
+
+| Order | Starter | Class | Difference |
+| --- | --- | --- | --- |
+| 1 | [singlyLinkedList.ts](singlyLinkedList.ts) | SinglyLinkedList<T> | Each node points only forward |
+| 2 | [doublyLinkedList.ts](doublyLinkedList.ts) | DoublyLinkedList<T> | Each node also points backward |
+
+    node src/practice/check.mjs practice data-structures/linked-list/singlyLinkedList
+    node src/practice/check.mjs reference data-structures/linked-list/doublyLinkedList
+
+Both lists start empty and maintain length. Callers may read length, but must
+not assign to it. Store values in nodes with head/tail pointers, not an array.
+Treat values as opaque: preserve object identity and support falsy/undefined
+values. An undefined return can mean either a stored undefined or no result;
+length and the known index distinguish those cases.
+
+| API | Contract |
+| --- | --- |
+| prepend(item) | Insert at index 0; return void. |
+| append(item) | Insert at the end; return void. |
+| insertAt(item, idx) | Insert BEFORE idx; idx equal to length appends. |
+| get(idx) | Return the value, or undefined for an invalid index. |
+| remove(item) | Remove and return the FIRST strictly equal (===) value; undefined if absent. |
+| removeAt(idx) | Remove and return the indexed value; undefined if invalid. |
+
+Valid indices are integers: 0 <= idx < length for get/removeAt, and
+0 <= idx <= length for insertAt. Negative, fractional, NaN, infinite and
+out-of-range indices are invalid. Invalid insertion does nothing. Invalid
+access/removal leaves the list unchanged. Removing by value uses identity for
+objects; NaN does not equal itself. A missing value changes neither links nor
+length.
+
+~~~ts
+const list = new SinglyLinkedList<number>()
+list.append(1)
+list.append(3)
+list.insertAt(2, 1) // [1, 2, 3]
+list.get(1) // 2
+list.remove(2) // 2; now [1, 3]
+list.removeAt(1) // 3; now [1]
+list.removeAt(5) // undefined; unchanged
+~~~
+
+For both implementations, test empty/singleton lists, head/middle/tail changes,
+duplicates and reuse after emptying. Head and tail must both become empty after
+the final removal. Doubly linked nodes must agree in both directions.
+
+Complexity for this indexed API:
+
+| Operation | Singly | Doubly with nearest-end traversal |
+| --- | --- | --- |
+| prepend / append | O(1) | O(1) |
+| get(i) | O(i + 1) | O(min(i + 1, n - i)) |
+| insertAt interior | O(n) worst case | O(n) worst case |
+| remove(value) | O(n) | O(n) |
+| removeAt head | O(1) | O(1) |
+| removeAt tail | O(n) | O(1) |
+| Space | O(n) | O(n) |
+
+Finding an indexed node usually costs more than rewiring its links. The
+explanation below discusses known-node operations separately from this public
+index/value API. JavaScript arrays are engine-managed objects; memory-layout
+comparisons describe the usual packed-array versus linked-node model rather
+than guaranteeing a physical representation for every JavaScript array.
+
+---
+
 # Linked List
 
 A linked list stores a sequence of values as a chain of nodes. Each node holds

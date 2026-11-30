@@ -1,34 +1,10 @@
-import test from 'node:test'
-import assert from 'node:assert'
+// See README.md for the full contract, edge cases and focused check command.
+export type Normalized<T> = { entities: Record<number, T>; byId: number[] }
 
-const products = [
-  { id: 1, name: 'iPhone' },
-  { id: 2, name: 'MacBook' },
-  { id: 3, name: 'Samsung' },
-  { id: 7, name: 'Nokia' }
-]
-
-type Data = typeof products
-type Entities = Record<number, Data[number]>
-type Output = {
-  entities: Entities
-  byId: number[]
+export function normalize<T extends { id: number }>(items: readonly T[]): Normalized<T> {
+  throw new Error('TODO: implement normalize')
 }
 
-function normalize(data: Data): Output {}
-
-function normalizeTwo(data: Data): Output {}
-
-test('normalize', () => {
-  const result = normalize(products)
-  const expected = {
-    entities: {
-      1: { id: 1, name: 'iPhone' },
-      2: { id: 2, name: 'MacBook' },
-      3: { id: 3, name: 'Samsung' },
-      7: { id: 7, name: 'Nokia' }
-    },
-    byId: [1, 2, 3, 7]
-  }
-  assert.deepStrictEqual(result, expected)
-})
+export function normalizeTwo<T extends { id: number }>(items: readonly T[]): Normalized<T> {
+  throw new Error('TODO: implement companion exercise')
+}

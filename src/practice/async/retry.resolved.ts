@@ -1,36 +1,18 @@
-// Promise retry
-// call fn
-// if fn resolves, return result
-// if fn rejects, retry up to options.retries times
-// if all attempts fail, reject with last error
-// optional delay between attempts
+// See README.md for the full contract, edge cases and focused check command.
+export type RetryOptions = { retries: number; delayMs?: number }
 
-type RetryOptions = {
-  retries: number
-  delayMs?: number
+export async function retry<T>(fn: () => T | PromiseLike<T>, options: RetryOptions): Promise<T> {
+  const { retries, delayMs = 0 } = options
+  if (!Number.isSafeInteger(retries) || retries < 0) throw new RangeError('Invalid retries')
+  if (!Number.isFinite(delayMs) || delayMs < 0 || delayMs > 2_147_483_647) {
+    throw new RangeError('Invalid delayMs')
+  }
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await fn()
+    } catch (reason) {
+      if (attempt === retries) throw reason
+      if (delayMs > 0) await new Promise<void>((resolve) => setTimeout(resolve, delayMs))
+    }
+  }
 }
-
-export async function retry<T>(
-  fn: () => Promise<T>,
-  options: RetryOptions
-): Promise<T> {}
-
-// example:
-// let attempts = 0
-
-// retry(
-//   async () => {
-//     attempts++
-
-//     if (attempts < 3) {
-//       throw new Error('Nope')
-//     }
-
-//     return 'ok'
-//   },
-//   { retries: 3, delayMs: 100 }
-// )
-//   .then(console.log)
-//   .catch(console.log)
-// expected:
-// 'ok'

@@ -1,3 +1,38 @@
+# Queue Practice Contract
+
+| Order | Starter | Class | Target |
+| --- | --- | --- | --- |
+| 1 | [queue.ts](queue.ts) | Queue<T> | FIFO using linked nodes |
+
+    node src/practice/check.mjs practice data-structures/queue/queue
+    node src/practice/check.mjs reference data-structures/queue/queue
+
+A new Queue has length 0. enqueue(item) appends and returns void.
+dequeue() removes/returns the oldest item, or undefined if empty.
+peek() reads that oldest value without mutation, or undefined if empty.
+All operations, including reading maintained length, should take O(1);
+the stored nodes use O(n) space. Callers must not assign to length.
+
+Use head/tail nodes rather than push/shift. Preserve object identity and accept
+falsy values, including undefined. A stored undefined and an empty dequeue have
+the same return value, but length must still change correctly.
+
+~~~ts
+const queue = new Queue<number>()
+queue.enqueue(1)
+queue.enqueue(2)
+queue.peek() // 1, length remains 2
+queue.dequeue() // 1
+queue.dequeue() // 2
+queue.dequeue() // undefined, length remains 0
+queue.enqueue(3) // reusable after emptying
+~~~
+
+Test repeated peek, interleaved operations, singleton removal and reuse. Clearing
+the final head must also clear tail. See the existing explanation below.
+
+---
+
 # Queue
 
 A queue gives items back in the same order they went in: **first in, first

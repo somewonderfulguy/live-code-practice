@@ -1,51 +1,36 @@
-// Topic: Promises / async control flow
-// Difficulty: Medium
-
-// Реалізуй власну версію Promise.allSettled.
-
-type SettledResult<T> =
-  | {
-      status: 'fulfilled'
-      value: T
-    }
-  | {
-      status: 'rejected'
-      reason: unknown
-    }
+// See README.md for the full contract, edge cases and focused check command.
+export type SettledResult<T> =
+  | { status: 'fulfilled'; value: T }
+  | { status: 'rejected'; reason: unknown }
 
 export function promiseAllSettled<T>(
-  promises: Promise<T>[]
-): Promise<SettledResult<T>[]> {}
+  promises: readonly (T | PromiseLike<T>)[],
+): Promise<SettledResult<T>[]> {
+  return new Promise((resolve) => {
+    const result: SettledResult<T>[] = new Array(promises.length)
+    if (promises.length === 0) { resolve(result); return }
+    let remaining = promises.length
+    const finish = (index: number, value: SettledResult<T>): void => {
+      result[index] = value
+      remaining -= 1
+      if (remaining === 0) resolve(result)
+    }
+    promises.forEach((promise, index) => {
+      Promise.resolve(promise).then(
+        (value) => finish(index, { status: 'fulfilled', value }),
+        (reason: unknown) => finish(index, { status: 'rejected', reason }),
+      )
+    })
+  })
+}
 
 export function promiseAllSettledPromiseAll<T>(
-  promises: Promise<T>[]
-): Promise<SettledResult<T>[]> {}
-
-// Функція має:
-// приймати масив промісів;
-// повертати проміс;
-// чекати завершення всіх промісів;
-// не падати, якщо один або кілька промісів rejected;
-// зберігати порядок результатів відповідно до вхідного масиву;
-// для fulfilled промісів повертати { status: "fulfilled", value };
-// для rejected промісів повертати { status: "rejected", reason }.
-
-// const result = await promiseAllSettled([
-//   Promise.resolve(1),
-//   Promise.reject('error'),
-//   Promise.resolve(3)
-// ])
-// [
-//   { status: "fulfilled", value: 1 },
-//   { status: "rejected", reason: "error" },
-//   { status: "fulfilled", value: 3 },
-// ]
-
-// const resultEmpty = await promiseAllSettled([])
-
-// console.log(result)
-// []
-
-// Expected complexity:
-// Time: O(n)
-// Space: O(n)
+  promises: readonly (T | PromiseLike<T>)[],
+): Promise<SettledResult<T>[]> {
+  return Promise.all(promises.map((promise) =>
+    Promise.resolve(promise).then<SettledResult<T>, SettledResult<T>>(
+      (value) => ({ status: 'fulfilled', value }),
+      (reason: unknown) => ({ status: 'rejected', reason }),
+    ),
+  ))
+}

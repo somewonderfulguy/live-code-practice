@@ -1,22 +1,10 @@
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type AnyFunction = (...args: any[]) => any
+// Task: trailing debounce with cancellation and preserved this/arguments. See README.md.
+export type Cancelable<This, Args extends unknown[]> =
+  ((this: This, ...args: Args) => void) & { cancel(): void }
 
-export const debounce = <TFunction extends AnyFunction>(
-  callback: TFunction,
-  waitFor?: number
-) => {
-  let timeout: ReturnType<typeof setTimeout> | null = null
-
-  const debounced = (...args: Parameters<TFunction>) => {
-    if (timeout !== null) clearTimeout(timeout)
-    timeout = setTimeout(() => callback(...args), waitFor)
-  }
-
-  debounced.cancel = () => {
-    if (timeout === null) return
-    clearTimeout(timeout)
-    timeout = null
-  }
-
-  return debounced
+export function debounce<This, Args extends unknown[]>(
+  _fn: (this: This, ...args: Args) => unknown,
+  _wait = 0,
+): Cancelable<This, Args> {
+  throw new Error('TODO: implement debounce')
 }

@@ -1,46 +1,17 @@
-function binarySearch<TElem>(
-  sortedArray: TElem[],
-  target: TElem,
-  compare: (a: TElem, b: TElem) => number
+export function binarySearch<T>(
+  sortedArray: readonly T[], target: T, compare: (a: T, b: T) => number,
 ): number {
   let left = 0
   let right = sortedArray.length - 1
-
   while (left <= right) {
-    const mid = left + Math.floor((right - left) / 2)
-    const cmp = compare(sortedArray[mid], target)
-
-    if (cmp === 0) return mid
-
-    if (cmp < 0) {
-      left = mid + 1
-    } else {
-      right = mid - 1
-    }
+    const middle = left + Math.floor((right - left) / 2)
+    const order = compare(sortedArray[middle]!, target)
+    if (order === 0) return middle
+    if (order < 0) left = middle + 1
+    else right = middle - 1
   }
-
   return -1
 }
-
-function binarySearchSimple<TElem>(
-  sortedArray: TElem[],
-  target: TElem
-): number {
-  let left = 0
-  let right = sortedArray.length - 1
-
-  while (left <= right) {
-    const mid = left + Math.floor((right - left) / 2)
-    const current = sortedArray[mid]
-
-    if (current === target) return mid
-
-    if (target > current) {
-      left = mid + 1
-    } else {
-      right = mid - 1
-    }
-  }
-
-  return -1
+export function binarySearchSimple(sortedArray: readonly number[], target: number): number {
+  return binarySearch(sortedArray, target, (a, b) => a - b)
 }

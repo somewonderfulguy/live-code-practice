@@ -1,11 +1,4 @@
-// Promise timeout
-// resolve with original promise result if it finishes in time
-// reject with Error('Timeout') if timeoutMs passes first
-// clear timer when promise settles
-
-function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
-  // implement
+// See README.md for the full contract, edge cases and focused check command.
+export function withTimeout<T>(promise: PromiseLike<T>, timeoutMs: number): Promise<T> {
+  throw new Error('TODO: implement withTimeout')
 }
-
-// usage
-await withTimeout(fetchUser(), 1000)

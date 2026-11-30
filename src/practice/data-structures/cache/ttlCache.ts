@@ -1,38 +1,13 @@
-// Simple TTL cache
-// value expires after ttlMs
-// get expired value => undefined
-// has expired value => false
-// expired values should be removed lazily
-
-class TTLCache<K, V> {
-  constructor(private ttlMs: number) {}
-
-  set(key: K, value: V): void {
-    // implement
+// Fixed TTL refreshed by set, never by get/has. Expire at now >= expiresAt.
+// Nonnegative finite ttlMs; injected monotonic millisecond clock defaults to Date.now.
+// See README.md for lazy cleanup, undefined values and delete semantics.
+export class TTLCache<K, V> {
+  constructor(ttlMs: number, now: () => number = Date.now) {
+    throw new Error('TODO: validate TTL and store clock')
   }
-
-  get(key: K): V | undefined {
-    // implement
-  }
-
-  has(key: K): boolean {
-    // implement
-  }
-
-  delete(key: K): boolean {
-    // implement
-  }
-
-  clear(): void {
-    // implement
-  }
+  set(key: K, value: V): void { throw new Error('TODO: implement set') }
+  get(key: K): V | undefined { throw new Error('TODO: implement get') }
+  has(key: K): boolean { throw new Error('TODO: implement has') }
+  delete(key: K): boolean { throw new Error('TODO: implement delete') }
+  clear(): void { throw new Error('TODO: implement clear') }
 }
-
-// Usage:
-const cache = new TTLCache<string, number>(1000)
-
-cache.set('a', 123)
-cache.get('a') // 123
-
-// after 1s+
-cache.get('a') // undefined
