@@ -12,7 +12,7 @@ the exercise in a later session to check recall.
 | Async | Promise utilities, timeouts, retries, concurrency | [Async](async/README.md) |
 | Patterns | Observer, memoization, undo/redo, throttle, thirteen collection drills | [Patterns](patterns/README.md) |
 | Utilities | Debounce, clone and equality with bounded contracts | [Utilities](utilities/README.md) |
-| React | Hooks, debounced inputs, requests, searchable posts | [React](react/README.md) |
+| React | Hooks, requests, forms, editable lists, composition and search | [React](react/README.md) |
 | Data structures | Queue, linked lists, LRU and TTL caches | [Data structures](data-structures/README.md) |
 | Big O | Complexity analysis with a separate answer key | [Complexity drills](big-o/README.md) |
 | Earlier attempts | Learning passes and repeat sessions | [Historical map](attempts/README.md) |
@@ -24,7 +24,8 @@ the exercise in a later session to check recall.
 2. Start everyday coding with mergeUsersWithProfiles, countOrdersByStatus and
    uniqueByEmail; cover empty input, missing data, duplicates and ordering.
 3. Add array/string practice and explain its complexity.
-4. Alternate async and pattern tasks with the React hook/search exercises.
+4. Alternate async and pattern tasks with the React hooks, form, list and
+   component exercises.
 5. Continue searching, sorting, trees and data structures according to gaps
    revealed by practice.
 

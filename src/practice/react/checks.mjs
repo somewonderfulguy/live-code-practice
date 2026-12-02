@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import { act, createElement as h, StrictMode } from 'react'
 import { createHarness, deferred, fakeClock } from '../_checks/dom.mjs'
+import controlledForm from './checks/controlledForm.mjs'
+import taskList from './checks/taskList.mjs'
+import accordion from './checks/accordion.mjs'
 
 export default {
   useDebounce: {
@@ -117,6 +120,9 @@ export default {
       }
     },
   },
+  controlledForm,
+  taskList,
+  accordion,
   searchablePosts: {
     file: 'searchablePosts.tsx', reference: 'searchablePosts.resolved.tsx',
     async test({ SearchablePosts }) {

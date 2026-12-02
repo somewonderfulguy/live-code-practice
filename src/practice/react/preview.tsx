@@ -2,6 +2,10 @@ import { useState } from 'react'
 import { ComponentDebounce, ComponentUseDebounce } from './debounce.resolved.js'
 import { SearchablePosts } from './searchablePosts.resolved.js'
 import type { Post } from './searchablePosts.resolved.js'
+import { ProfileForm } from './controlledForm.resolved.js'
+import type { ProfileValues } from './controlledForm.resolved.js'
+import { TaskList } from './taskList.resolved.js'
+import { Accordion } from './accordion.resolved.js'
 
 const posts: Post[] = [
   { id: 1, title: 'TypeScript', body: 'Narrowing and typed transformations' },
@@ -24,6 +28,7 @@ function searchPosts(query: string, signal: AbortSignal): Promise<readonly Post[
 
 export function PracticePreview() {
   const [published, setPublished] = useState('')
+  const [profile, setProfile] = useState<ProfileValues | null>(null)
   return <section aria-label="React reference examples">
     <h1>React practice references</h1>
     <p>These are solved examples. Open src/practice/react/README.md for the starter tasks.</p>
@@ -35,5 +40,21 @@ export function PracticePreview() {
     <h2>Debounced value</h2>
     <ComponentUseDebounce onSearch={setPublished} />
     <p>Last published query: {published}</p>
+    <h2>Controlled profile form</h2>
+    <ProfileForm onSubmit={setProfile} />
+    {profile && <div role="status">
+      <p>Last submitted profile:</p>
+      <pre>{JSON.stringify(profile, null, 2)}</pre>
+    </div>}
+    <h2>Editable task list</h2>
+    <TaskList initialTasks={[
+      { id: 'practice-form', title: 'Practise controlled forms', completed: true },
+      { id: 'practice-list', title: 'Explain stable list keys', completed: false },
+    ]} />
+    <h2>Reusable accordion</h2>
+    <Accordion items={[
+      { id: 'state', title: 'Who owns the state?', content: <p>The accordion owns its active id unless the parent supplies activeId.</p> },
+      { id: 'composition', title: 'What can a panel render?', content: <ul><li>Text and lists</li><li>Other React components</li></ul> },
+    ]} />
   </section>
 }
