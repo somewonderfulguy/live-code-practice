@@ -3,6 +3,7 @@
 | Order | Starter | API | Average/worst time | Best time | Space |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [bubbleSort.ts](bubbleSort.ts) | bubbleSort | O(n squared) | O(n) | O(1) |
+| 2 | [mergeSort.ts](mergeSort.ts) | mergeSort<T> | O(n log n) comparisons | O(n log n) | O(n) arrays + O(log n) stack |
 
     node src/practice/check.mjs practice algorithms/sorting/bubbleSort
     node src/practice/check.mjs reference algorithms/sorting/bubbleSort
@@ -19,6 +20,37 @@ bubbleSort(values) === values // true; values is now [-1, 0, 3, 3]
 
 Use shrinking passes and stop when a pass performs no swap. Explain why each
 pass fixes one more final element and why early exit changes the best case.
+
+## Merge Sort Practice Contract
+
+Implement `mergeSort<T>(items, compare): T[]` without the built-in sort.
+The comparator follows the negative/zero/positive convention and is a pure,
+consistent ordering function returning finite numbers. Its own cost is separate
+from the comparison count. Comparator exceptions propagate unchanged.
+
+- Return a fresh sorted array, even for empty or singleton input.
+- Do not mutate input arrays or records; preserve original item identities.
+- Preserve original relative order when `compare(a, b) === 0` (stable sorting).
+- Support numeric, object and descending comparators.
+- Split the range, sort both halves, then merge. Prefer a reusable buffer to
+  repeated growing-array copies. Reference implementations remain self-contained.
+
+~~~ts
+mergeSort([4, 1, 3, 1], (a, b) => a - b) // [1, 1, 3, 4]
+mergeSort([1, 3, 2], (a, b) => b - a) // [3, 2, 1]
+mergeSort([{ score: 2, id: 'a' }, { score: 1, id: 'b' }, { score: 2, id: 'c' }],
+  (a, b) => a.score - b.score)
+// [{ score: 1, id: 'b' }, { score: 2, id: 'a' }, { score: 2, id: 'c' }]
+~~~
+
+Target O(n log n) comparisons and O(n) merging/copy storage plus O(log n)
+recursion stack. The merge invariant is that the output prefix is sorted and
+contains exactly the consumed entries from the two sorted halves. Take the
+left entry on ties to keep stability. Contrast this with bubble sort's time and
+in-place storage; understand when native sorting is sufficient in application code.
+
+    node src/practice/check.mjs practice algorithms/sorting/mergeSort
+    node src/practice/check.mjs reference algorithms/sorting/mergeSort
 
 ---
 

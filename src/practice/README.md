@@ -8,12 +8,12 @@ the exercise in a later session to check recall.
 | --- | --- | --- |
 | TypeScript | Generics, narrowing, utility/mapped types, inference | [TypeScript](typescript/README.md) |
 | Data transformations | Joins, grouping, sorting, deduplication, pagination | [Data transformations](data-transformations/README.md) |
-| Algorithms | Arrays, strings, searching, sorting, recursion, trees | [Algorithms](algorithms/README.md) |
+| Algorithms | Arrays, strings, hashing, searching, sorting, recursion, trees and graphs | [Algorithms](algorithms/README.md) |
 | Async | Promise utilities, timeouts, retries, concurrency | [Async](async/README.md) |
 | Patterns | Observer, memoization, undo/redo, throttle, thirteen collection drills | [Patterns](patterns/README.md) |
 | Utilities | Debounce, clone and equality with bounded contracts | [Utilities](utilities/README.md) |
 | React | Hooks, requests, forms, editable lists, composition and search | [React](react/README.md) |
-| Data structures | Queue, linked lists, LRU and TTL caches | [Data structures](data-structures/README.md) |
+| Data structures | Queue, linked lists, LRU/TTL caches and a min-heap | [Data structures](data-structures/README.md) |
 | Big O | Complexity analysis with a separate answer key | [Complexity drills](big-o/README.md) |
 | Earlier attempts | Learning passes and repeat sessions | [Historical map](attempts/README.md) |
 | Course material | Shared exercises used by a curriculum | [Courses](courses/README.md) |

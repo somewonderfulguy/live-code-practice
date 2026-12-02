@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import minHeap from './heap/checks.mjs'
 
 function checkList(List) {
   const list=new List()
@@ -41,6 +42,7 @@ function checkList(List) {
   assert.equal(falsy.get(1),false)
 }
 export default {
+  'heap/minHeap': minHeap,
   'linked-list/singlyLinkedList': {test(m){checkList(m.SinglyLinkedList)}},
   'linked-list/doublyLinkedList': {test(m){checkList(m.DoublyLinkedList)}},
   'queue/queue': {test(m){

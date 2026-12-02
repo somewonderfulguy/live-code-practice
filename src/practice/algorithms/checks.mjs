@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict'
+import twoSum from './arrays/twoSum.check.mjs'
+import groupAnagrams from './strings/groupAnagrams.check.mjs'
+import mergeSort from './sorting/mergeSort.check.mjs'
+import shortestPathBFS from './graphs/shortestPathBFS.check.mjs'
 
 export default {
+  'arrays/twoSum': twoSum,
+  'strings/groupAnagrams': groupAnagrams,
+  'sorting/mergeSort': mergeSort,
+  'graphs/shortestPathBFS': shortestPathBFS,
   'arrays/runningTotals': { test(m) {
     const input = Object.freeze([Object.freeze({ date: 'b', value: 3 }), Object.freeze({ date: 'a', value: -5 }), Object.freeze({ date: 'a', value: 0 })])
     assert.deepEqual(m.runningTotals(input), [{ date: 'b', value: 3, total: 3 }, { date: 'a', value: -5, total: -2 }, { date: 'a', value: 0, total: -2 }])

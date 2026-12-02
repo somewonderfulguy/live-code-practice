@@ -13,6 +13,7 @@ arithmetic applies.
 | 3 | [mergeSortedArrays.ts](mergeSortedArrays.ts) | mergeSortedArrays | O(n + m) | O(n + m) result |
 | 4 | [maxSubarraySumOfSizeK.ts](maxSubarraySumOfSizeK.ts) | maxSubarraySumOfSizeK | O(n) | O(1) |
 | 5 | [mergeIntervals.ts](mergeIntervals.ts) | mergeIntervals | O(n log n) | O(n) |
+| 6 | [twoSum.ts](twoSum.ts) | twoSum | O(n) expected | O(n) lookup |
 
 Use the [practice loop](../README.md). For example:
 
@@ -105,3 +106,32 @@ mergeIntervals([{ start: 1, end: 4 }, { start: 4, end: 5 }])
 After sorting, only the last output interval can overlap the next one. Check
 nested intervals, equal endpoints, a zero-length interval and separated groups.
 The copying and output use O(n) space; sorting costs O(n log n).
+
+## Two Sum
+
+Implement `twoSum(numbers, target): [number, number] | null`. Return the indices
+of two distinct input entries whose sum is the target, or null if none exists.
+Do not sort or mutate the input: the answer uses original indices.
+
+For this task, values and target are safe integers, and relevant arithmetic
+stays within the safe-integer range. Arbitrary JSON validation and approximate
+floating-point matching are outside the contract.
+
+~~~ts
+twoSum([2, 7, 11, 15], 9) // [0, 1]
+twoSum([3, 3], 6) // [0, 1]
+twoSum([1, 2, 3, 4], 5) // [1, 2]
+twoSum([3], 6) // null: the same index cannot be used twice
+twoSum([], 0) // null
+~~~
+
+Scan left to right. Return the first match by second index; if several earlier
+entries match, use the earliest first index. Zero and negative values are valid.
+Remember the earliest index for each previous value, checking its complement
+before inserting the current entry.
+
+Target O(n) time and O(n) lookup space with ordinary average-time Map access.
+The invariant is that the lookup contains only entries before the current index.
+
+    node src/practice/check.mjs practice algorithms/arrays/twoSum
+    node src/practice/check.mjs reference algorithms/arrays/twoSum
