@@ -2,6 +2,19 @@ import assert from 'node:assert/strict'
 import { withClock } from '../patterns/checks/fakeClock.mjs'
 
 export default {
+  getTypeTag: { test({ getTypeTag }) {
+    const cases = [
+      [42, 'Number'], ['hello', 'String'], [true, 'Boolean'],
+      [1n, 'BigInt'], [Symbol('id'), 'Symbol'],
+      [null, 'Null'], [undefined, 'Undefined'],
+      [[], 'Array'], [{}, 'Object'], [new Date(0), 'Date'],
+      [Object.create(null), 'Object'], [{ toString: () => 'custom' }, 'Object'],
+      [{ [Symbol.toStringTag]: 'Custom' }, 'Custom'],
+    ]
+    for (const [value, expected] of cases) {
+      assert.equal(getTypeTag(value), expected)
+    }
+  } },
   debounce: { async test({ debounce }) {
     await withClock((clock) => {
       const seen = []

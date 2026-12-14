@@ -294,4 +294,35 @@ export default {
       assert.equal(calls, 0)
     },
   },
+  promisify: {
+    test: async ({ promisify }) => {
+      const calls = []
+      const format = promisify(function (prefix, id, done) {
+        calls.push({ receiver: this, prefix, id, done })
+      })
+      assert.equal(calls.length, 0)
+
+      const a = { format }
+      const b = { format }
+      const first = a.format('item', 7)
+      const second = b.format('page', 2)
+      assert.ok(first instanceof Promise)
+      assert.notEqual(first, second)
+      assert.equal(calls.length, 2)
+      assert.equal(calls[0].receiver, a)
+      assert.equal(calls[1].receiver, b)
+      assert.deepEqual(calls.map(({ prefix, id }) => [prefix, id]), [['item', 7], ['page', 2]])
+      calls[1].done(null, false)
+      calls[0].done(undefined, 0)
+      calls[0].done(new Error('late error'))
+      assert.deepEqual(await Promise.all([first, second]), [0, false])
+
+      const reason = { code: 'MISSING' }
+      const fail = promisify((done) => done(reason))
+      await assert.rejects(fail(), (error) => error === reason)
+      const throws = promisify(() => { throw reason })
+      await assert.rejects(throws(), (error) => error === reason)
+      assert.equal(await promisify((done) => done(null))(), undefined)
+    },
+  },
 }

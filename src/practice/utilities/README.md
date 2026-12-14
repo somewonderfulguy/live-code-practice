@@ -11,6 +11,9 @@ byte-for-byte in [attempts/legacy](attempts/legacy).
 | 1 | [debounce.ts](debounce.ts) | Trailing execution, cancellation, arguments and this |
 | 2 | [deepClone.ts](deepClone.ts) | Cloning a bounded data graph and preserving cycles |
 | 3 | [deepEqual.ts](deepEqual.ts) | Structural comparison, own keys and cyclic pairs |
+| 4 | [getTypeTag.ts](getTypeTag.ts) | Read a JavaScript type tag without `typeof` |
+
+For a quick interview warm-up, try the [three object conversion drills](#object-conversion-drills).
 
 Read the contract, implement the starter, run a focused check, explain the
 decisions, then compare with `.resolved.ts` and retry later. Run from the
@@ -100,6 +103,114 @@ Target O(number of visited pairs and their properties) time and auxiliary space;
 a simple O(n) claim is too broad for arbitrary cyclic graphs. Compare a sparse
 array with `[undefined]`, an absent key with an explicitly undefined key, and
 objects with different symbol keys.
+
+## 4. Get a JavaScript Type Tag Without `typeof`
+
+Implement `getTypeTag(value)`. Return the label from JavaScript's built-in
+object string representation. For example, `"[object Array]"` yields `"Array"`.
+
+```js
+getTypeTag(42)         // "Number"
+getTypeTag("hello")    // "String"
+getTypeTag(null)       // "Null"
+getTypeTag(undefined)  // "Undefined"
+getTypeTag([])         // "Array"
+getTypeTag({})         // "Object"
+getTypeTag(new Date()) // "Date"
+```
+
+<details>
+<summary>Solution and when to use it</summary>
+
+```js
+function getTypeTag(value) {
+  return Object.prototype.toString.call(value).slice(8, -1)
+}
+```
+
+Calling the method directly from `Object.prototype` also works for `null`,
+`undefined`, and objects with their own `toString` method. The slice removes
+the `"[object "` prefix and the closing bracket.
+
+An object can supply its own label through `Symbol.toStringTag`. For example,
+`getTypeTag({ [Symbol.toStringTag]: "Array" })` returns `"Array"`, even though
+`Array.isArray` returns `false` for that object. Use `Array.isArray(value)` to
+check for an array and `value === null` to check for `null`.
+
+</details>
+
+## Object Conversion Drills
+
+Predict the result before opening each answer. First identify the primitive
+the object produces, then apply the operator.
+
+| Hint | Examples | Ordinary objects try |
+| --- | --- | --- |
+| `"string"` | `String(obj)`, `cache[obj]` | `toString()` then `valueOf()` |
+| `"number"` | `Number(obj)`, `+obj`, `obj - 1`, `obj < 5` | `valueOf()` then `toString()` |
+| `"default"` | `obj + 1`, `obj == 1` | `valueOf()` then `toString()` |
+
+The first primitive wins. If both methods fail to produce one, JavaScript
+throws `TypeError`. A `[Symbol.toPrimitive](hint)` method takes priority over
+both and must return a primitive. The hint is a preference. A truthiness check
+like `if (obj)` skips these methods.
+
+### 1. Why do these totals differ?
+
+```js
+const qty = { toString: () => "12" }
+qty + 1
+qty - 1
+```
+
+<details>
+<summary>Show answer</summary>
+
+The inherited `valueOf()` returns the object itself, so both expressions fall
+back to `"12"`. Addition concatenates to give `"121"`. Subtraction converts
+the string to a number and gives `11`.
+
+</details>
+
+### 2. What does the cache return?
+
+```js
+const cache = {}
+const a = { id: 1 }
+const b = { id: 2 }
+cache[a] = "Alice"
+cache[b] = "Bob"
+cache[a]
+```
+
+<details>
+<summary>Show answer</summary>
+
+`"Bob"`. Both keys become `"[object Object]"`, so the second write overwrites
+the first. Use `cache[a.id]` and `cache[b.id]` for ID-based lookup, or a
+`Map` to key by object identity.
+
+</details>
+
+### 3. Which expression adds a millisecond?
+
+```js
+const d = new Date(1000)
+d - 1
+d + 1
+d.getTime() + 1
+```
+
+<details>
+<summary>Show answer</summary>
+
+The results are `999`, `d.toString() + "1"`, and `1001`. Subtraction requests
+a number. With binary `+`, a Date treats the default hint as a request for a
+string. For a new Date one millisecond later, use `new Date(d.getTime() + 1)`.
+
+</details>
+
+Source · [Object to primitive conversion](https://javascript.info/object-toprimitive)
 
 ## Earlier Helpers and Duplicates
 

@@ -13,6 +13,7 @@ as your own attempt and compare only after checking it.
 | 3 | [promiseAllSettled.ts](promiseAllSettled.ts) | `promiseAllSettled`, `promiseAllSettledPromiseAll` | Observe every outcome in input order |
 | 4 | [limitConcurrency.ts](limitConcurrency.ts) | `limitConcurrency`, `limitConcurrencySettled` | Schedule lazy tasks with a limit |
 | 5 | [mapLimit.ts](mapLimit.ts) | `mapLimit` | Bounded async mapping with indices |
+| 6 | [promisify.ts](promisify.ts) | `promisify` | Adapt an error-first callback and preserve the receiver |
 
 Run commands from the repository root after installing its declared dependencies.
 
@@ -176,6 +177,31 @@ items after it is observed. Already-running mapper calls keep their own work.
 
 Target: `O(n)` orchestration, `O(n)` result storage and at most
 `min(limit, n)` active mapper calls, excluding the mapper's own cost.
+
+## 6. Promisify an Error-First Callback
+
+Implement `promisify(fn)`. Return a function that takes the original arguments
+and returns a fresh promise. When called, it must invoke `fn` once with the
+caller's `this`, the arguments in order and an error-first callback appended.
+Creating the wrapper should leave `fn` idle.
+
+```ts
+function format(this: { prefix: string }, id: number, done: (error: Error | null, value: string) => void) {
+  done(null, this.prefix + id)
+}
+
+const api = { prefix: 'item-', format: promisify(format) }
+const label: string = await api.format(7) // 'item-7'
+```
+
+A truthy callback error rejects the promise with that same reason. Otherwise,
+resolve with the callback's single result, including `0`, `false` or `undefined`.
+The callback can run immediately or later. A synchronous throw from `fn`
+rejects the promise. The first settlement wins.
+
+Keep the argument tuple, receiver type and promised result inferred. Callers
+should get a type error for a wrong argument or a missing required receiver.
+For `n` original arguments, forwarding takes `O(n)` time and temporary space.
 
 ## Deterministic Checks
 
