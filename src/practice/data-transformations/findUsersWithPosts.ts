@@ -36,7 +36,10 @@ export type Post = { id: number; user_id: number; text: string }
  * @remarks
  * Aim for O(u + p) time and O(p) extra space for u users and p posts.
  */
-export function findUsersWithPosts(users: readonly User[], posts: readonly Post[]): User[] {
+export function findUsersWithPosts(
+  users: readonly User[],
+  posts: readonly Post[]
+): User[] {
   throw new Error('TODO: implement findUsersWithPosts')
 }
 
