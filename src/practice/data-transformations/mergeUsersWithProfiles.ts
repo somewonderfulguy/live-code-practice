@@ -40,7 +40,7 @@ export type UserWithProfile = User & { profile: Profile | null }
  */
 export function mergeUsersWithProfiles(
   users: readonly User[],
-  profiles: readonly Profile[],
+  profiles: readonly Profile[]
 ): UserWithProfile[] {
   throw new Error('TODO: implement mergeUsersWithProfiles')
 }
